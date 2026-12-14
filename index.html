@@ -252,6 +252,9 @@
   .nlLab{font-size:18px;opacity:.85}
   #nlCode{font-family:BubbleFont,inherit;font-size:clamp(54px,8vw,92px);letter-spacing:10px;color:#ffd23f;line-height:1.05;text-shadow:0 5px 0 #0006}
   #nlUrl{font-size:18px;word-break:break-all;background:#0005;border-radius:10px;padding:6px 12px;display:inline-block;margin-top:4px}
+  .nlUrlRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+  #nlUrl{user-select:text!important;-webkit-user-select:text!important;cursor:text}
+  #nlCopy{padding:7px 14px;font-size:15px}
   .nlRow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:14px}
   .nlPlayers{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;max-height:38vh;overflow-y:auto}
   .nlGrp{border:3px solid var(--tc);background:#0004;border-radius:16px;padding:8px 12px;min-width:150px;max-width:300px}
@@ -550,7 +553,7 @@
       <div id="nlQr"></div>
       <div class="nlCodeBox">
         <div class="nlLab">① 平板掃描 QR code，或打開網址：</div>
-        <div id="nlUrl"></div>
+        <div class="nlUrlRow"><div id="nlUrl"></div><button class="btn small" id="nlCopy">📋 複製網址</button></div>
         <div class="nlLab" style="margin-top:12px">② 按「📱 學生加入平板對戰」，輸入房間代碼：</div>
         <div id="nlCode"></div>
       </div>
@@ -2046,6 +2049,11 @@ $('njBack').onclick=()=>netLeave(false);
 $('npLeave').onclick=()=>netLeave(false);
 $('npLeave2').onclick=()=>netLeave(false);
 $('nlStart').onclick=hostStart;
+$('nlCopy').onclick=()=>{const url=joinUrl(),b=$('nlCopy');
+  const ok=()=>{b.textContent='✅ 已複製';setTimeout(()=>b.textContent='📋 複製網址',1800);};
+  const fb=()=>{const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+    let r=false;try{r=document.execCommand('copy');}catch(e){}t.remove();if(r)ok();else{const sel=getSelection(),rg=document.createRange();rg.selectNodeContents($('nlUrl'));sel.removeAllRanges();sel.addRange(rg);b.textContent='請按 Ctrl+C';setTimeout(()=>b.textContent='📋 複製網址',2500);}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(ok,fb);else fb();};
 $('nlMenu').onclick=()=>{netHideAll();$('menu').classList.remove('hidden');renderSongs();renderMode();};
 $('nlClose').onclick=()=>{const b=$('nlClose');if(!b.dataset.c){b.dataset.c=1;b.textContent='⚠️ 再按一次關閉';setTimeout(()=>{delete b.dataset.c;b.textContent='🚪 關閉房間';},3500);return;}delete b.dataset.c;b.textContent='🚪 關閉房間';hostClose();};
 $('nlSound').querySelectorAll('button').forEach(x=>x.onclick=()=>{store.set('net_sound',x.dataset.v);renderNetSound();});
