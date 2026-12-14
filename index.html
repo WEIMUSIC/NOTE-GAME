@@ -1384,8 +1384,8 @@ function draw(st){
     // 打擊線（節拍閃爍）
     const bp=(((st-G.pb)/G.cu)%1+1)%1,pulse=st>G.pb-G.lead*G.cu?Math.max(0,1-bp*4):0;
     const lc=vs?hexRgb(P.color):[255,210,63];
-    ctx.fillStyle=`rgba(${lc},${.08+pulse*.12})`;ctx.fillRect(L.x0,L.hitY-L.r,L.w,L.r*2);
-    ctx.strokeStyle=`rgba(${lc},${.6+pulse*.4})`;ctx.lineWidth=4+pulse*3;ctx.setLineDash([16,10]);
+    ctx.fillStyle=`rgba(${lc},${.12+pulse*.14})`;ctx.fillRect(L.x0,L.hitY-L.r*1.25,L.w,L.r*2.5);
+    ctx.strokeStyle=`rgba(${lc},${.75+pulse*.25})`;ctx.lineWidth=7+pulse*3;ctx.setLineDash([22,12]);
     ctx.beginPath();ctx.moveTo(L.x0,L.hitY);ctx.lineTo(L.x0+L.w,L.hitY);ctx.stroke();ctx.setLineDash([]);
     // 泡泡
     for(const row of P.rows){
